@@ -3155,13 +3155,23 @@ void MainWindow::broadcastLoggedQsoUdp(const LogbookEntry &entry)
     }
 
     if (result.ok) {
+        m_lastQsoUdpSentUtc = QDateTime::currentDateTimeUtc();
         appendLog(uiText("qso_udp_sent", "QSO UDP: %1 sent to %2:%3 (%4 bytes).")
                       .arg(entry.callsign, server, QString::number(port), QString::number(result.bytesWritten)));
         return;
     }
 
-    appendLog(uiText("qso_udp_failed", "QSO UDP: %1 was saved locally, but UDP send to %2:%3 failed: %4")
-                  .arg(entry.callsign, server, QString::number(port), result.error));
+    const QString failed = uiText("qso_udp_failed", "QSO UDP: %1 was saved locally, but UDP send to %2:%3 failed: %4")
+                               .arg(entry.callsign, server, QString::number(port), result.error);
+    appendLog(failed);
+    // IC8TEM edition, idea from VU2CPL: the failure also goes to the status
+    // bar, with the time and the last QSO sent, never as a pop-up.
+    const QString lastSent = m_lastQsoUdpSentUtc.isValid()
+        ? m_lastQsoUdpSentUtc.toString(QStringLiteral("HH:mm"))
+        : QStringLiteral("--:--");
+    statusBar()->showMessage(uiText("qso_udp_failed_status", "%1 UTC  %2  (last QSO sent by UDP: %3 UTC)")
+                                 .arg(QDateTime::currentDateTimeUtc().toString(QStringLiteral("HH:mm")), failed, lastSent),
+                             60000);
 }
 
 
@@ -11434,6 +11444,14 @@ void MainWindow::setupUiConnections()
 
     connect(m_audioEngine, &AudioEngine::levelChanged,
             this, &MainWindow::handleAudioLevel);
+
+    // IC8TEM edition, idea from VU2CPL (JTDX-VU): sound card audio watchdog.
+    m_soundCardWatchdog = new QTimer(this);
+    m_soundCardWatchdog->setInterval(2000);
+    connect(m_soundCardWatchdog, &QTimer::timeout,
+            this, &MainWindow::checkSoundCardAudio);
+    m_lastSoundCardAudio.start();
+    m_soundCardWatchdog->start();
 
     connect(m_audioEngine, &AudioEngine::inputRequestFinished, this,
             [this](quint64 request, bool starting, bool success) {
@@ -23180,7 +23198,10 @@ void MainWindow::showAboutMadModem()
         "<p><b>IC8TEM edition:</b> Costantino Cerrotta, IC8TEM — "
         "github.com/ic8tem/MM<br>"
         "Noise blanker (NR0V NB2 / DL2FW LPC) and MSK144 carrier notch, "
-        "ported from MSHV-IC8TEM.</p>"
+        "ported from MSHV-IC8TEM.<br>"
+        "Common base of the IC8TEM programs (update check, network CAT "
+        "reconnection, sound card audio watchdog, wheel in the option windows): "
+        "ideas from VU2CPL, Manoj Kumar R (JTDX-VU and the macOS port of MSHV).</p>"
         "<p>See <tt>LICENSE</tt> and "
         "<tt>THIRD_PARTY_NOTICES.md</tt> for full legal notices.</p>"));
     outer->addWidget(body, 1);
@@ -23913,6 +23934,15 @@ void MainWindow::handleAudioLevel(int percent, double db, double rms)
 {
     Q_UNUSED(rms)
 
+    // IC8TEM: every block of the sound card resets the audio watchdog.
+    m_lastSoundCardAudio.restart();
+    if (m_soundCardWatchdogStage != 0) {
+        m_soundCardWatchdogStage = 0;
+        const QString back = uiText("log.sound_card_audio_back", "Sound card audio is back.");
+        appendLog(back);
+        statusBar()->showMessage(back, 10000);
+    }
+
     if (ui->progressAudioLevel != nullptr) {
         ui->progressAudioLevel->setValue(percent);
     }
@@ -23929,6 +23959,39 @@ void MainWindow::handleAudioLevel(int percent, double db, double rms)
     }
     if (m_lblVuMeterDb != nullptr) {
         m_lblVuMeterDb->setText(dbText);
+    }
+}
+
+void MainWindow::checkSoundCardAudio()
+{
+    // Only while receiving from the sound card: not while starting or
+    // stopping, transmitting, analysing a file or closing.
+    const bool receiving = m_rxRunning && !m_rxStartPending && !m_rxStopPending &&
+                           !m_txRunning && !m_offlineAnalysisActive && !m_shutdownInProgress &&
+                           m_audioEngine != nullptr && m_audioEngine->isRunning();
+    if (!receiving) {
+        m_lastSoundCardAudio.restart();
+        return;
+    }
+    if (m_lastSoundCardAudio.elapsed() < 10000) {
+        return;
+    }
+    m_lastSoundCardAudio.restart();
+    if (m_soundCardWatchdogStage == 0) {
+        m_soundCardWatchdogStage = 1;
+        const QString restart = uiText("log.sound_card_audio_restart",
+                                       "No audio from the sound card for 10 s: restarting the audio input.");
+        appendLog(restart);
+        statusBar()->showMessage(restart, 10000);
+        requestAudioInputStop([this]() { startRx(); });
+        return;
+    }
+    if (m_soundCardWatchdogStage == 1) {
+        m_soundCardWatchdogStage = 2;
+        const QString warning = uiText("log.sound_card_audio_missing",
+                                       "Still no audio from the sound card: check the audio device, its cable and the sound settings of the system.");
+        appendLog(warning);
+        statusBar()->showMessage(warning);
     }
 }
 

@@ -24,6 +24,7 @@
 | **Split Fake It di serie** (con il CAT attivo), anche in MSK144 e Q65: audio TX tra 1500 e 2000 Hz e frequenza TX spostata a passi di 500 Hz, come in WSJT-X/JTDX. / Fake It split by default with CAT, for FT8/FT4, MSK144 and Q65. | Settings › Audio / PTT / CAT › Split operation |
 | **Windows: tutto in C:\MadModem-tem** (programma e, nella cartella data, impostazioni, log e liste), separato dal MadModem originale; i dati delle versioni precedenti vengono spostati da AppData. / Windows: everything in C:\MadModem-tem, separate from the original. | Setup |
 | Aggiornamenti automatici da questo fork. / Updates come from this fork. | Help |
+| **Base comune dei programmi IC8TEM** (idee di VU2CPL, vedi Crediti): il controllo automatico degli aggiornamenti tace se GitHub non risponde e riprova dopo un'ora, non parte nelle compilazioni di sviluppo e non ruba la tastiera (Invio non installa); il CAT di rete (rigctld, FLRig, radio in LAN scritte come indirizzo:porta) caduto o non ancora pronto si riapre ogni 5 s; 10 s senza audio dalla scheda audio in ricezione riavviano l'ingresso una volta, poi compare un avviso; gli errori UDP verso il log vanno anche nella barra di stato con l'ora dell'ultimo QSO inviato, mai in una finestra; nelle finestre di impostazione la rotella cambia caselle e tendine solo dopo un clic. / Common base of the IC8TEM programs (ideas from VU2CPL): quiet update check that retries after one hour and never takes the keyboard, network CAT reopened every 5 s, sound card audio watchdog, UDP log errors in the status bar, wheel in option windows only after a click. | Help, Settings, status bar |
 
 **MadModem (MM)** è un'applicazione libera per radioamatori: modi digitali, audio,
 waterfall, controllo della radio e del rotore, logbook e mappe in un unico programma.
@@ -73,6 +74,14 @@ See [Troubleshooting](docs/TROUBLESHOOTING.md).
 - [Build instructions](docs/BUILDING.md)
 - [GitHub distribution workflow](docs/DISTRIBUTION.md)
 - [Documentation](docs/README.md) · [Release notes](RELEASE_NOTES.md)
+
+## Crediti dell'edizione IC8TEM / IC8TEM edition credits
+
+| Chi / Who | Cosa / What | Tipo / Kind |
+| --- | --- | --- |
+| Lucian-Ioan Papadopol, IZ6NNH | MadModem, il programma di base / the base program | Codice / code (GPLv3) |
+| Costantino Cerrotta, IC8TEM | Funzioni dell'edizione, da MSHV-IC8TEM / edition features | Codice / code (GPLv3) |
+| Manoj Kumar R, VU2CPL | Base comune: controllo degli aggiornamenti, riconnessione del CAT di rete, controllo dell'audio della scheda audio, errori di rete nella barra di stato, rotella nelle finestre di impostazione, dai suoi port [JTDX-VU](https://github.com/vu2cpl/jtdx-vu) e [MSHV per macOS](https://github.com/vu2cpl/mshv-macos-port) / common base | Solo idee, codice scritto da capo / ideas only, code written from scratch |
 
 Licensed under GNU GPLv3; see [COPYING](COPYING), [LICENSE.md](LICENSE.md),
 [authors](AUTHORS.md) and [third-party notices](THIRD_PARTY_NOTICES.md).

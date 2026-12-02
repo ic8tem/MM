@@ -13,6 +13,7 @@
 #include "settings/AppSettings.h"
 #include "modems/ft8/Ft8RxDecoder.h"
 #include "utils/CockpitTheme.h"
+#include "utils/DialogWheelGuard.h"
 #include "utils/LocalDataMigration.h"
 #include "utils/RuntimeI18n.h"
 #include "dialogs/AppSettingsDialog.h"
@@ -297,6 +298,7 @@ int main(int argc, char *argv[])
     bootSettings.load();
     SessionDiagnostics::installQtCapture();
     SessionDiagnosticsUiTap diagnosticUiTap;app.installEventFilter(&diagnosticUiTap);
+    DialogWheelGuard dialogWheelGuard; app.installEventFilter(&dialogWheelGuard); // IC8TEM
     struct DiagnosticShutdown { ~DiagnosticShutdown(){SessionDiagnostics::instance().stop();SessionDiagnostics::restoreQtCapture();} } diagnosticShutdown;
     if(bootSettings.sessionDiagnosticsEnabled) {
         auto &log=SessionDiagnostics::instance();log.start(bootSettings.sessionDiagnosticsFolder);log.settings(bootSettings);

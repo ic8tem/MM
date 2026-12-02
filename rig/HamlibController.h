@@ -140,6 +140,16 @@ private:
 
     bool m_cwPortSuspended = false;
     bool m_cwReconnect = false;
+    // IC8TEM edition, idea from VU2CPL (JTDX-VU): a network CAT link (rigctld,
+    // FLRig or a LAN radio written as host:port) that is lost, or not there
+    // yet, is opened again every 5 s with one status message.
+    bool networkEndpoint() const;
+    void startReconnect(bool lost);
+    void tryReconnect();
+    QTimer *m_reconnectTimer = nullptr;
+    int m_reconnectAttempts = 0;
+    int m_pollFailures = 0;
+    bool m_quietReconnect = false;
     Config m_config;
     QTimer *m_pollTimer = nullptr;
     QTimer *m_meterTimer = nullptr;

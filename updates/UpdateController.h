@@ -8,6 +8,7 @@
 #include <QProgressDialog>
 #include <functional>
 class QMenu;
+class QMessageBox;
 class QWidget;
 class QTimer;
 
@@ -36,6 +37,7 @@ private:
     std::function<bool()> m_idle;
     QNetworkAccessManager m_network;
     QPointer<QProgressDialog> m_progress;
+    QPointer<QMessageBox> m_offerBox; // IC8TEM: offer of an automatic check
     QTimer* m_automaticCheck = nullptr;
     QString m_version, m_directory;
     quint64 m_releaseBuild = 0;

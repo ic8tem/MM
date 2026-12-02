@@ -228,3 +228,32 @@ KEYS.update({
         'TX avbrutt: split-forberedelsen via CAT feilet eller fikk tidsavbrudd.',
         'TX zrušeno: příprava splitu přes CAT selhala nebo vypršel čas.'),
 })
+
+# Common base of the IC8TEM programs, ideas from VU2CPL (JTDX-VU and the macOS
+# port of MSHV): sound card audio watchdog and the QSO UDP status line.
+KEYS.update({
+    'log.sound_card_audio_back': _t('Sound card audio is back.',
+                                    "L'audio della scheda audio è tornato.",
+                                    "L'audio de la carte son est revenu.",
+                                    'Das Audio der Soundkarte ist wieder da.',
+                                    'Lyden fra lydkortet er tilbake.',
+                                    'Zvuk ze zvukové karty je zpět.'),
+    'log.sound_card_audio_restart': _t('No audio from the sound card for 10 s: restarting the audio input.',
+                                       "Nessun audio dalla scheda audio da 10 s: riavvio dell'ingresso audio.",
+                                       "Aucun audio de la carte son depuis 10 s : redémarrage de l'entrée audio.",
+                                       'Seit 10 s kein Audio von der Soundkarte: Der Audioeingang wird neu gestartet.',
+                                       'Ingen lyd fra lydkortet på 10 s: lydinngangen startes på nytt.',
+                                       'Ze zvukové karty 10 s nepřichází zvuk: zvukový vstup se restartuje.'),
+    'log.sound_card_audio_missing': _t('Still no audio from the sound card: check the audio device, its cable and the sound settings of the system.',
+                                       'Ancora nessun audio dalla scheda audio: controlla il dispositivo audio, il suo cavo e le impostazioni audio del sistema.',
+                                       "Toujours aucun audio de la carte son : vérifiez le périphérique audio, son câble et les réglages audio du système.",
+                                       'Immer noch kein Audio von der Soundkarte: Audiogerät, Kabel und die Audioeinstellungen des Systems prüfen.',
+                                       'Fortsatt ingen lyd fra lydkortet: kontroller lydenheten, kabelen og lydinnstillingene i systemet.',
+                                       'Ze zvukové karty stále nepřichází zvuk: zkontrolujte zvukové zařízení, jeho kabel a nastavení zvuku v systému.'),
+    'qso_udp_failed_status': _t('%1 UTC  %2  (last QSO sent by UDP: %3 UTC)',
+                                '%1 UTC  %2  (ultimo QSO inviato via UDP: %3 UTC)',
+                                '%1 UTC  %2  (dernier QSO envoyé par UDP : %3 UTC)',
+                                '%1 UTC  %2  (letztes per UDP gesendetes QSO: %3 UTC)',
+                                '%1 UTC  %2  (siste QSO sendt med UDP: %3 UTC)',
+                                '%1 UTC  %2  (poslední QSO odeslané přes UDP: %3 UTC)'),
+})

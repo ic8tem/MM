@@ -27,6 +27,16 @@
   into C:\MadModem-tem, with settings, logbook, lists and diagnostics in its data
   folder. The setup removes an earlier installation of the edition; at the first
   start the data of the per-user folders is moved into C:\MadModem-tem\data.
+- Common base of the IC8TEM programs, ideas from VU2CPL (JTDX-VU and the macOS
+  port of MSHV): the automatic update check stays silent when GitHub does not
+  answer and tries again after one hour, never runs in development builds
+  (build 0) and its offer does not take the keyboard (Enter does not accept it);
+  a network CAT link (rigctld, FLRig, LAN radios written as host:port) that is
+  lost or not there yet is opened again every 5 s; 10 s without audio from the
+  sound card while receiving restart the audio input once, then a warning is
+  shown; a failed QSO UDP send also goes to the status bar with the time of the
+  last QSO sent; in the option windows the mouse wheel changes number boxes and
+  drop-down lists only after a click on them.
 
 ## 0.6.5
 

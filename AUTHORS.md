@@ -29,3 +29,13 @@ See `THIRD_PARTY_NOTICES.md`, `docs/SOURCE_AUDIT.md` and the notice/license file
 ## Testing and ideas
 
 **IK7IMK Nick** — principal tester; extensive testing, valuable advice and new ideas.
+
+## IC8TEM edition
+
+**Costantino Cerrotta, IC8TEM** — IC8TEM edition (github.com/ic8tem/MM), features
+ported from MSHV-IC8TEM.
+
+**Manoj Kumar R, VU2CPL** — ideas for the common base of the IC8TEM programs, from his
+JTDX-VU and macOS port of MSHV: quiet update check, network CAT reconnection, sound
+card audio watchdog, network errors in the status bar, wheel in the option windows
+only after a click. Ideas only; the code of the edition is written from scratch.

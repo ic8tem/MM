@@ -66,6 +66,8 @@
 #include <QMainWindow>
 #include <QStackedWidget>
 #include <QSerialPort>
+#include <QDateTime>
+#include <QElapsedTimer>
 #include <QTimer>
 #include <memory>
 #include <QThread>
@@ -272,6 +274,12 @@ private slots:
      * @brief Handles input level updates from AudioEngine.
      */
     void handleAudioLevel(int percent, double db, double rms);
+
+    /**
+     * @brief IC8TEM edition, idea from VU2CPL (JTDX-VU): 10 s without audio
+     * from the sound card while receiving restarts the input once, then warns.
+     */
+    void checkSoundCardAudio();
 
     /**
      * @brief Handles audio startup confirmation.
@@ -2363,6 +2371,11 @@ private:
     bool m_rxStopPending = false;
     quint64 m_audioInputRequest = 0;
     std::function<void()> m_audioStopCompletion;
+    // IC8TEM: sound card audio watchdog and the time of the last QSO sent by UDP.
+    QTimer *m_soundCardWatchdog = nullptr;
+    QElapsedTimer m_lastSoundCardAudio;
+    int m_soundCardWatchdogStage = 0;
+    QDateTime m_lastQsoUdpSentUtc;
     QWidget *m_tabQrz = nullptr;
     QrzLookupPanel *m_qrzLookupPanel = nullptr;
     bool m_txRunning = false;
